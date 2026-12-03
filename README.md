@@ -29,3 +29,4 @@ All settings live in `config.yaml`.
 ## Experiment log
 
 - Baseline: C 1.0, max_features 10000, balanced classes.
+- Tried max_features 20000: more words, slower training.
