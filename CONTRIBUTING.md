@@ -1,0 +1,6 @@
+# Working on JobCheck
+
+- **Pull before you start**, so you build on the newest version.
+- **One change per commit**, with a message that says what it does: "Raise max_features to 10000", not "update".
+- **Never commit data dumps, trained models or secrets.** The `.gitignore` keeps the usual suspects out.
+- **Model settings live in `config.yaml`**, so an experiment is a one-line change that anyone can find in the history.
