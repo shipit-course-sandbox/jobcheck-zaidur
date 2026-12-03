@@ -34,3 +34,4 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Baseline: C 1.0, max_features 10000, balanced classes.
 - Tried max_features 20000: more words, slower training.
 - Tried ngram_max 3: no better, and much slower.
+- Tried C 2.0 with max_features 20000: the best F1 so far.
