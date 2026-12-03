@@ -25,6 +25,8 @@ All settings live in `config.yaml`.
 
 - Alex (ML engineer)
 - Lee Learner (@zaidur)
+  Hoping to learn: how to ship models with CI/CD
+  Works on: fraud detection models
 
 ## Experiment log
 
