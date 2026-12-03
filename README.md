@@ -10,6 +10,15 @@ it is to be a scam.
 - **Headline metric:** F1 on the fraudulent class. Accuracy is misleading here: always answering "real" already scores
   about 95%.
 
+## How to run it
+
+```bash
+pip install -r requirements.txt
+python -m pytest             # run the tests
+python -m src.train          # train the model
+python -m src.evaluate       # print the metrics
+```
+
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
 ## Team
