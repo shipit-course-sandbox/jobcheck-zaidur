@@ -25,3 +25,7 @@ All settings live in `config.yaml`.
 
 - Alex (ML engineer)
 - Lee Learner (@zaidur)
+
+## Experiment log
+
+- Baseline: C 1.0, max_features 10000, balanced classes.
