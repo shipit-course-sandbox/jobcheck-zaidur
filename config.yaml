@@ -8,13 +8,8 @@ data:
   seed: 42          # fixed so every run gives the same split and model
 
 model:
-<<<<<<< HEAD
   C: 1.0                  # inverse regularization strength: smaller = simpler model
   max_features: 20000     # size of the TF-IDF vocabulary
-=======
-  C: 2.0                  # inverse regularization strength: smaller = simpler model
-  max_features: 10000     # size of the TF-IDF vocabulary
->>>>>>> tune-c
   ngram_max: 2            # 1 = single words, 2 = single words + word pairs
   class_weight: balanced  # give the rare fraudulent class equal importance (null = off)
   max_iter: 2000
