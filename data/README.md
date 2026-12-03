@@ -14,3 +14,5 @@ about 5% of them fraudulent. One row per listing:
 
 The text fields are shortened to keep the file small. Personal details in the original (links, emails, phone numbers)
 are already replaced by placeholders such as `#URL_…#`.
+
+Source: the public EMSCAD dataset, published by the University of the Aegean.
