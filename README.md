@@ -1,6 +1,7 @@
 # JobCheck
 
 [![CI](https://github.com/shipit-course-sandbox/jobcheck-zaidur/actions/workflows/ci.yml/badge.svg)](https://github.com/shipit-course-sandbox/jobcheck-zaidur/actions/workflows/ci.yml)
+[![CD](https://github.com/shipit-course-sandbox/jobcheck-zaidur/actions/workflows/cd.yml/badge.svg)](https://github.com/shipit-course-sandbox/jobcheck-zaidur/actions/workflows/cd.yml)
 
 JobCheck is a small machine-learning project that flags job listings that look fraudulent.
 It reads the text of a listing (title, company profile, description, requirements, benefits) and estimates how likely
