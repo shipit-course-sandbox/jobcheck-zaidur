@@ -6,14 +6,22 @@ Try it:  python src/preprocess.py "Hello <b>World</b>"
 import re
 import sys
 
+# An HTML tag: "<", then anything, then ">".
+TAG_RE = re.compile(r"<.*>")
+
 # A token is a run of ASCII letters or digits. Everything else (spaces, punctuation,
 # accented letters, emoji) separates tokens.
 TOKEN_RE = re.compile(r"[A-Za-z0-9]+")
 
 
+def strip_html(text):
+    """Replace every HTML tag with a space."""
+    return TAG_RE.sub(" ", text)
+
+
 def tokenize(text):
-    """Split into ASCII letter/digit runs, lowercase each one."""
-    return [token.lower() for token in TOKEN_RE.findall(text)]
+    """Strip HTML, split into ASCII letter/digit runs, lowercase each one."""
+    return [token.lower() for token in TOKEN_RE.findall(strip_html(text))]
 
 
 if __name__ == "__main__":
