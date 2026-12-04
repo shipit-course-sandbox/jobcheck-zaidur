@@ -17,4 +17,4 @@ are already replaced by placeholders such as `#URL_…#`.
 
 Source: the public EMSCAD dataset, published by the University of the Aegean.
 
-Questions about the data? Ask Alex in the isues tab.
+Questions about the data? Ask Alex in the issues tab.
