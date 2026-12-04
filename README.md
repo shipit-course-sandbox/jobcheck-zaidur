@@ -23,6 +23,19 @@ python -m src.evaluate       # print the metrics
 
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `config.yaml` | All settings: data, model, report, quality gate |
+| `src/preprocess.py` | Text → tokens (strip HTML, ASCII letters and digits, lowercase) |
+| `src/train.py` | Trains the model → `artifacts/model.joblib` |
+| `src/evaluate.py` | Test-set metrics → `metrics.json`, `confusion_matrix.png`, `report.md`; `--gate` checks the quality gate |
+| `src/export_model.py` | Exports `model.json` for the web app |
+| `web/` | The web app; `predict.js` repeats the preprocessing and scoring in JavaScript |
+| `tests/` | `pytest` tests, including a Python-vs-JavaScript parity test (needs Node.js) |
+| `.github/workflows/` | `ci.yml` (tests, metrics comment, quality gate), `cd.yml` (deploy to Pages), `release.yml` (release on `v*` tags) |
+
 ## Team
 
 - Alex (ML engineer)
