@@ -17,3 +17,6 @@ model:
 report:
   title: JobCheck model report
   decimals: 4
+
+quality_gate:
+  min_f1: 0.58  # CI fails if F1 on the fake class drops below this
