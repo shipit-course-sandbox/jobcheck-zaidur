@@ -16,3 +16,5 @@ The text fields are shortened to keep the file small. Personal details in the or
 are already replaced by placeholders such as `#URL_…#`.
 
 Source: the public EMSCAD dataset, published by the University of the Aegean.
+
+Questions about the data? Ask Alex in the isues tab.
