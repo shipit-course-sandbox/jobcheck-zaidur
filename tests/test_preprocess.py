@@ -9,3 +9,7 @@ def test_tokenize_lowercases_and_splits_on_punctuation():
 
 def test_tokenize_keeps_numbers():
     assert tokenize("Earn $500 per week in 2024") == ["earn", "500", "per", "week", "in", "2024"]
+
+
+def test_tokenize_empty_text():
+    assert tokenize("") == []
