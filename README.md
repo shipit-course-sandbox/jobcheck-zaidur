@@ -37,3 +37,4 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried max_features 20000: more words, slower training.
 - Tried ngram_max 3: no better, and much slower.
 - Tried C 2.0 with max_features 20000: the best F1 so far.
+- Tried max_features 500 for a much smaller model.
