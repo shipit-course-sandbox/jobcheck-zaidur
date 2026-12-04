@@ -6,8 +6,9 @@ Try it:  python src/preprocess.py "Hello <b>World</b>"
 import re
 import sys
 
-# An HTML tag: "<", then anything, then ">".
-TAG_RE = re.compile(r"<.*>")
+# An HTML tag: "<", then anything except ">", then ">". (Not "<.*>", which would also
+# swallow the text *between* two tags.)
+TAG_RE = re.compile(r"<[^>]*>")
 
 # A token is a run of ASCII letters or digits. Everything else (spaces, punctuation,
 # accented letters, emoji) separates tokens.
