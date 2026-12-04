@@ -5,20 +5,26 @@
 //
 // Steps (same as Python):
 //   1. replace HTML tags with spaces          <[^>]*>
+//   1b. replace #URL_…#, #EMAIL_…#, #PHONE_…# placeholders with urltoken, emailtoken, phonetoken
 //   2. take runs of ASCII letters/digits      [A-Za-z0-9]+  and lowercase them
 //   3. count single words and word pairs ("bigrams") that are in the vocabulary
 //   4. TF-IDF: count × idf, then scale the vector to length 1 (L2 norm)
 //   5. score = Σ tfidf × coef + intercept;  probability = 1 / (1 + e^(−score))
 
 const TAG_RE = /<[^>]*>/g;
+const PLACEHOLDER_RE = /#(URL|EMAIL|PHONE)_[0-9A-Fa-f]+#/g;
 const TOKEN_RE = /[A-Za-z0-9]+/g;
 
 export function stripHtml(text) {
   return text.replace(TAG_RE, " ");
 }
 
+export function normalizePlaceholders(text) {
+  return text.replace(PLACEHOLDER_RE, (_, kind) => ` ${kind.toLowerCase()}token `);
+}
+
 export function tokenize(text) {
-  const tokens = stripHtml(text).match(TOKEN_RE) || [];
+  const tokens = normalizePlaceholders(stripHtml(text)).match(TOKEN_RE) || [];
   return tokens.map((t) => t.toLowerCase());
 }
 
