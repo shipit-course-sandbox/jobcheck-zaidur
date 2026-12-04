@@ -21,3 +21,8 @@ def test_strip_html_removes_tags_but_keeps_text_between_them():
 
 def test_tokenize_ignores_html_tags():
     assert tokenize("<p>Hello <b>World</b></p>") == ["hello", "world"]
+
+
+def test_tokenize_keeps_plus_signs():
+    # C++ and C# are different skills, so keep the symbols.
+    assert tokenize("C++ developer") == ["c++", "developer"]
