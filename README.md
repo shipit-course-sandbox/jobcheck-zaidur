@@ -51,3 +51,10 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried ngram_max 3: no better, and much slower.
 - Tried C 2.0 with max_features 20000: the best F1 so far.
 - Tried max_features 500 for a much smaller model.
+
+## How CI/CD works
+
+1. **Pull request → CI:** tests, train, evaluate, a comment with the metrics on the PR, then the **quality gate**: the job fails if F1 on the fraudulent class < `quality_gate.min_f1`.
+2. **Merge to `main` → CD:** train, export `model.json`, deploy `web/` to GitHub Pages.
+3. **Tag `v*` → Release:** a GitHub Release with `model.json` and `metrics.json` attached.
+4. **Rollback:** Actions → CD → *Run workflow* → enter an older tag (for example `v1.0`).
