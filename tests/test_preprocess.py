@@ -26,3 +26,7 @@ def test_tokenize_ignores_html_tags():
 def test_non_ascii_letters_split_tokens():
     # Only ASCII letters/digits form tokens, which keeps Python and JavaScript identical.
     assert tokenize("café naïve") == ["caf", "na", "ve"]
+
+
+def test_placeholders_become_single_tokens():
+    assert tokenize("Mail #EMAIL_0123abcd# or see #URL_deadbeef#") == ["mail", "emailtoken", "or", "see", "urltoken"]
