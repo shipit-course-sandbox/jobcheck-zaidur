@@ -21,3 +21,8 @@ def test_strip_html_removes_tags_but_keeps_text_between_them():
 
 def test_tokenize_ignores_html_tags():
     assert tokenize("<p>Hello <b>World</b></p>") == ["hello", "world"]
+
+
+def test_non_ascii_letters_split_tokens():
+    # Only ASCII letters/digits form tokens, which keeps Python and JavaScript identical.
+    assert tokenize("café naïve") == ["caf", "na", "ve"]

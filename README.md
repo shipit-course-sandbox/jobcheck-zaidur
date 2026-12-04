@@ -23,6 +23,19 @@ python -m src.evaluate       # print the metrics
 
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `config.yaml` | All settings: data, model, report, quality gate |
+| `src/preprocess.py` | Text → tokens (strip HTML, ASCII letters and digits, lowercase) |
+| `src/train.py` | Trains the model → `artifacts/model.joblib` |
+| `src/evaluate.py` | Test-set metrics → `metrics.json`, `confusion_matrix.png`, `report.md`; `--gate` checks the quality gate |
+| `src/export_model.py` | Exports `model.json` for the web app |
+| `web/` | The web app; `predict.js` repeats the preprocessing and scoring in JavaScript |
+| `tests/` | `pytest` tests, including a Python-vs-JavaScript parity test (needs Node.js) |
+| `.github/workflows/` | `ci.yml` (tests, metrics comment, quality gate), `cd.yml` (deploy to Pages), `release.yml` (release on `v*` tags) |
+
 ## Team
 
 - Alex (ML engineer)
@@ -38,3 +51,10 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried ngram_max 3: no better, and much slower.
 - Tried C 2.0 with max_features 20000: the best F1 so far.
 - Tried max_features 500 for a much smaller model.
+
+## How CI/CD works
+
+1. **Pull request → CI:** tests, train, evaluate, a comment with the metrics on the PR, then the **quality gate**: the job fails if F1 on the fraudulent class < `quality_gate.min_f1`.
+2. **Merge to `main` → CD:** train, export `model.json`, deploy `web/` to GitHub Pages.
+3. **Tag `v*` → Release:** a GitHub Release with `model.json` and `metrics.json` attached.
+4. **Rollback:** Actions → CD → *Run workflow* → enter an older tag (for example `v1.0`).
